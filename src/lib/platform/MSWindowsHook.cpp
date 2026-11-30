@@ -546,8 +546,9 @@ static bool mouseHookHandler(WPARAM wParam, int32_t x, int32_t y, int32_t data)
   case WM_NCRBUTTONUP:
   case WM_NCXBUTTONUP:
     // always relay the event.  eat it if relaying.
+    // (IsMouseButtonPressed works)
     PostThreadMessage(g_threadID, DESKFLOW_MSG_MOUSE_BUTTON, wParam, data);
-    return (g_mode == kHOOK_RELAY_EVENTS);
+    return false;
 
   case WM_MOUSEWHEEL:
     if (g_mode == kHOOK_RELAY_EVENTS) {
