@@ -453,6 +453,7 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
     case VK_CAPITAL:
     case VK_NUMLOCK:
     case VK_SCROLL:
+    case VK_LCONTROL:
       // pass event on.  we want to let these through to
       // the window proc because otherwise the keyboard
       // lights may not stay synchronized.
